@@ -17,10 +17,6 @@ public class UserService{
         this.userRepository = userRepository;
     }
 
-    public String getUserName() {
-        return "John Doe";
-    }
-
     @Transactional
     public UserResponse createUser(UserRequest userRequest){
         User user = new User(userRequest);

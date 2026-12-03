@@ -1,6 +1,5 @@
-package com.subscribely.notification;
+package com.subscribely.notification.service;
 
-import com.subscribely.notification.service.NotificationService;
 import org.springframework.stereotype.Service;
 
 

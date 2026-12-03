@@ -24,6 +24,10 @@ public class OrderResponse {
     private LocalDateTime scheduledDateTime;
     private BigDecimal totalAmount;
     private OrderStatus orderStatus;
-    List<OrderItemResponse> items;
+    private List<OrderItemResponse> items;
     private String message;
+
+    public OrderResponse(String message){
+        this.message = message;
+    }
 }

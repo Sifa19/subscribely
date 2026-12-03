@@ -18,6 +18,8 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+import com.subscribely.order.dto.OrderItemRequest;
+
 @Entity
 @Table(name="order_items")
 @Getter
@@ -46,4 +48,8 @@ public class OrderItem{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name ="order_id",nullable=false)
     private Order order;
+
+    public OrderItem(OrderItemRequest orderItemRequest){
+        this.quantity = orderItemRequest.getQuantity();
+    }
 }

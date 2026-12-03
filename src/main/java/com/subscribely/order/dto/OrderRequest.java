@@ -18,7 +18,7 @@ import lombok.Setter;
 @Setter 
 @NoArgsConstructor 
 @AllArgsConstructor 
-public class OrderCreateRequest {
+public class OrderRequest {
     
     @NotNull 
     private Long userId;

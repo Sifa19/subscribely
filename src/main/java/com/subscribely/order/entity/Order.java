@@ -1,5 +1,6 @@
 package com.subscribely.order.entity;
 
+import com.subscribely.order.dto.OrderRequest;
 import com.subscribely.user.entity.Address;
 import com.subscribely.user.entity.User;
 import jakarta.persistence.Column;
@@ -84,5 +85,11 @@ public class Order {
         if (items.remove(item)) {
             item.setOrder(null);
         }
+    }
+
+    public Order(User user, OrderRequest orderRequest){
+        this.user = user;
+        this.scheduledDeliveryDate = orderRequest.getScheduledDeliveryDate();
+        this.deliveryAddress = new Address(orderRequest.getDeliveryAddress());
     }
 }

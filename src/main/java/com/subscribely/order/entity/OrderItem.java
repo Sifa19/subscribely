@@ -9,6 +9,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -29,9 +32,13 @@ public class OrderItem{
     @Column(nullable = false)
     private String productName;
     
+    @NotNull 
+    @Positive
     @Column(nullable = false)
     private Integer quantity;
     
+    @NotNull
+    @DecimalMin(value = "0.01")
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal unitPrice;
     

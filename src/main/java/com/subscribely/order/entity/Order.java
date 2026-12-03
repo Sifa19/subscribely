@@ -1,7 +1,9 @@
 package com.subscribely.order.entity;
 
+import com.subscribely.user.entity.Address;
 import com.subscribely.user.entity.User;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -14,6 +16,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -35,20 +38,26 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime orderDate;
-
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private OrderStatus orderStatus = OrderStatus.PENDING;;
+    private OrderStatus orderStatus = OrderStatus.PENDING;
 
-    //Many orders belong to one user.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @Embedded 
+    private Address deliveryAddress;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime orderDate;
+
+    private LocalDateTime updatedAt;
+
+    private LocalDateTime scheduledDeliveryDate;
 
     @OneToMany(mappedBy ="order", 
         cascade = CascadeType.ALL,
@@ -58,7 +67,12 @@ public class Order {
 
     @PrePersist
     public void prePersist(){
-        orderDate = LocalDateTime.now();
+        this.orderDate = LocalDateTime.now();
+    }
+
+    @PreUpdate 
+    public void preUpdate(){
+        this.updatedAt = LocalDateTime.now();
     }
 
     public void addItem(OrderItem item){
@@ -67,7 +81,8 @@ public class Order {
     }
 
     public void removeItem(OrderItem item){
-        items.remove(item);
-        item.setOrder(null);
+        if (items.remove(item)) {
+            item.setOrder(null);
+        }
     }
 }

@@ -1,8 +1,7 @@
 package com.subscribely.category.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.subscribely.category.service.CategoryService;
+import com.subscribely.category.service.CategoryServiceImpl;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,9 +17,9 @@ import jakarta.validation.constraints.NotNull;
 @RequestMapping("/api/v1/categories")
 public class CategoryController{
 
-    private final CategoryService categoryService;
+    private final CategoryServiceImpl categoryService;
 
-    public CategoryController(CategoryService categoryService) {
+    public CategoryController(CategoryServiceImpl categoryService) {
         this.categoryService = categoryService;
     }
 

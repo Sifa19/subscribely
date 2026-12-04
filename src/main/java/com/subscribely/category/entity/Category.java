@@ -65,12 +65,12 @@ public class Category {
         updatedAt = LocalDateTime.now();    
     }
 
-    void addProduct(Product product){
+    public void addProduct(Product product){
         products.add(product);
         product.setCategory(this);
     }
 
-    void removeProduct(Product product){
+    public void removeProduct(Product product){
         products.remove(product);
         product.setCategory(null);
     }
@@ -80,6 +80,7 @@ public class Category {
         this.description = request.getDescription();
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
+        this.isActive = true;
     }
 
 }

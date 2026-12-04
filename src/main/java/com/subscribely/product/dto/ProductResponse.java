@@ -2,6 +2,8 @@ package com.subscribely.product.dto;
 
 import java.math.BigDecimal;
 
+import com.subscribely.product.entity.Product;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -19,8 +21,17 @@ public class ProductResponse {
     private String description;
     private BigDecimal price;
     private Integer stockQuantity;
-    private boolean active;
     private Long categoryId;
     private String categoryName;
     private String message;
+
+    public ProductResponse(Product product){
+        this.id            = product.getId();
+        this.productName   = product.getProductName();
+        this.description   = product.getDescription();
+        this.price         = product.getPrice();
+        this.stockQuantity = product.getStockQuantity();
+        this.categoryId    = product.getCategory().getId();
+        this.categoryName  = product.getCategory().getName();
+    }
 }

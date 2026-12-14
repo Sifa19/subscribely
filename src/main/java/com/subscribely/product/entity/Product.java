@@ -2,7 +2,10 @@ package com.subscribely.product.entity;
 
 import java.math.BigDecimal;
 
+import org.hibernate.annotations.SQLRestriction;
+
 import com.subscribely.category.entity.Category;
+import com.subscribely.product.dto.ProductRequest;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -25,6 +28,7 @@ import lombok.Setter;
 @NoArgsConstructor 
 @AllArgsConstructor 
 @Entity 
+@SQLRestriction("is_active = true") //Hibernate automatically filters out inactive rows from all standard queries.
 @Table(name = "products")
 public class Product {
 
@@ -53,5 +57,12 @@ public class Product {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn (name = "category_id",nullable = false)
     private Category category;
+
+    public Product(ProductRequest productRequest){
+        this.productName  = productRequest.getProductName();
+        this.description  = productRequest.getDescription();
+        this.price        = productRequest.getPrice();
+        this.stockQuantity= productRequest.getStockQuantity();
+    }
     
 }

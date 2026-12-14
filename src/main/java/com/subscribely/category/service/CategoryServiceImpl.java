@@ -1,6 +1,5 @@
 package com.subscribely.category.service;
 import org.springframework.stereotype.Service;
-import com.subscribely.category.service.CategoryService;
 import com.subscribely.category.dto.CategoryRequest;
 import com.subscribely.category.dto.CategoryResponse;
 import com.subscribely.category.entity.Category;

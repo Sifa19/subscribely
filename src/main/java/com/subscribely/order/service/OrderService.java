@@ -114,4 +114,10 @@ public class OrderService {
             .build();
     }
  
+    public OrderResponse getOrder(Long orderId){
+        Order order = orderRepository.findById(orderId)
+            .orElseThrow(() -> new EntityNotFoundException("Order not found with id: " + orderId));
+
+        return new OrderResponse(order,"Order Fetched Sucessfully!");
+    }
 }

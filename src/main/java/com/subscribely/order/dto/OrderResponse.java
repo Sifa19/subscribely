@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.subscribely.order.entity.Order;
 import com.subscribely.order.entity.OrderStatus;
 
 import lombok.AllArgsConstructor;
@@ -29,5 +30,14 @@ public class OrderResponse {
 
     public OrderResponse(String message){
         this.message = message;
+    }
+
+    public OrderResponse(Order order, String message){
+        this.id = order.getId();
+        this.orderDate = order.getOrderDate();
+        this.scheduledDateTime = order.getScheduledDeliveryDate();
+        this.totalAmount = order.getTotalAmount();
+        this.orderStatus = order.getOrderStatus();
+        this.message = message;   
     }
 }

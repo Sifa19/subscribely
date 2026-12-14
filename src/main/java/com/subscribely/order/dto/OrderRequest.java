@@ -31,7 +31,7 @@ public class OrderRequest {
     @Valid
     List<OrderItemRequest> items;
 
-    @NotEmpty(message = "Address should not be empty")
+    @NotNull(message = "Delivery address is required")
     @Valid 
     private AddressDto deliveryAddress;
 }

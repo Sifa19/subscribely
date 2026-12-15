@@ -40,4 +40,12 @@ public class OrderResponse {
         this.orderStatus = order.getOrderStatus();
         this.message = message;   
     }
+
+    public OrderResponse(Order order){
+        this.id = order.getId();
+        this.orderDate = order.getOrderDate();
+        this.scheduledDateTime = order.getScheduledDeliveryDate();
+        this.totalAmount = order.getTotalAmount();
+        this.orderStatus = order.getOrderStatus();
+    }
 }

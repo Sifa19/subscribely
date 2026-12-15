@@ -120,4 +120,10 @@ public class OrderService {
 
         return new OrderResponse(order,"Order Fetched Sucessfully!");
     }
+
+    public List<OrderResponse> getUserOrders(Long userId) {
+        List<OrderResponse> orders = orderRepository.findByUserId(userId).stream().map(order -> new OrderResponse(order)).toList();
+        if(orders.isEmpty()) new EntityNotFoundException("Orders not found user with userId: " + userId);
+        return orders;
+    }
 }

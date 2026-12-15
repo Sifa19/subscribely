@@ -1,5 +1,7 @@
 package com.subscribely.order.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,7 +38,12 @@ public class OrderController {
         OrderResponse order = orderService.getOrder(orderId);
         return ResponseEntity.status(HttpStatus.OK).body(order);
     }
-    // getOrdersByUserId(Long userId) (GET /api/v1/orders/user/{userId})
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<OrderResponse>> getOrdersByUserId(@PathVariable Long userId){
+        List<OrderResponse> orders = orderService.getUserOrders(userId);
+        return ResponseEntity.status(HttpStatus.OK).body(orders);
+    }
     // cancelOrder(Long orderId) (PATCH /api/v1/orders/{id}/cancel) — restoring product.setStockQuantity(...) when a PENDING order is canceled.
     
 }

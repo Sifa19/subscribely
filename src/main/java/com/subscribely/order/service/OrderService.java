@@ -17,6 +17,7 @@ import com.subscribely.order.dto.OrderRequest;
 import com.subscribely.order.dto.OrderResponse;
 import com.subscribely.order.entity.Order;
 import com.subscribely.order.entity.OrderItem;
+import com.subscribely.order.entity.OrderStatus;
 import com.subscribely.order.repository.OrderRepository;
 import com.subscribely.product.entity.Product;
 import com.subscribely.product.repository.ProductRepository;
@@ -85,6 +86,7 @@ public class OrderService {
 
             OrderItem orderItem = new OrderItem(orderItemRequest);
             orderItem.setProductName(product.getProductName());
+            orderItem.setProduct(product);
             orderItem.setUnitPrice(product.getPrice());
             orderItem.setOrder(order);
 
@@ -123,7 +125,37 @@ public class OrderService {
 
     public List<OrderResponse> getUserOrders(Long userId) {
         List<OrderResponse> orders = orderRepository.findByUserId(userId).stream().map(order -> new OrderResponse(order)).toList();
-        if(orders.isEmpty()) new EntityNotFoundException("Orders not found user with userId: " + userId);
+        if(orders.isEmpty()) throw new EntityNotFoundException("Orders not found user with userId: " + userId);
         return orders;
+    }
+
+    @Transactional
+    public OrderResponse cancelOrder(Long orderId){
+        Order order = orderRepository.findById(orderId)
+            .orElseThrow(() -> new EntityNotFoundException("Order not found with id: " + orderId));
+
+        if (order.getOrderStatus() == OrderStatus.CANCELLED) {
+            throw new IllegalStateException("Order is already cancelled: " + orderId);
+        }
+        if (order.getOrderStatus() == OrderStatus.DELIVERED) {
+            throw new IllegalStateException("Cannot cancel a delivered order: " + orderId);
+        }
+
+        List<OrderItem> orderItems = order.getItems();
+
+        if(orderItems == null || orderItems.isEmpty()){
+            throw new EntityNotFoundException("No items found for order with id: " + orderId);
+        }
+        
+        for(OrderItem orderItem : orderItems){
+            Integer quantity = orderItem.getQuantity();
+            Product product = orderItem.getProduct();
+            product.setStockQuantity(product.getStockQuantity() + quantity);
+        }
+
+        order.setOrderStatus(OrderStatus.CANCELLED);
+        Order updatedOrder = orderRepository.save(order);
+
+        return new OrderResponse(updatedOrder,"Order cancelled successfully!");
     }
 }

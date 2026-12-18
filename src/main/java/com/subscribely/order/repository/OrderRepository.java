@@ -1,6 +1,7 @@
 package com.subscribely.order.repository;
 
 import com.subscribely.order.entity.Order;
+import com.subscribely.order.entity.OrderItem;
 
 import java.util.List;
 

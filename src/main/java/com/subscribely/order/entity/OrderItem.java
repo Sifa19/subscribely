@@ -19,6 +19,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 import com.subscribely.order.dto.OrderItemRequest;
+import com.subscribely.product.entity.Product;
 
 @Entity
 @Table(name="order_items")
@@ -30,6 +31,10 @@ public class OrderItem{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_id",nullable = false)
+    private Product product;
     
     @Column(nullable = false)
     private String productName;

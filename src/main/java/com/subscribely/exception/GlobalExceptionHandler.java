@@ -55,4 +55,29 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiErrorResponse> handleAllIllegalArgumentExceptions(IllegalArgumentException ex) {
+      
+        ApiErrorResponse response = new ApiErrorResponse(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.BAD_REQUEST.getReasonPhrase()
+        );
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ApiErrorResponse> handleInsufficientStock(InsufficientStockException ex){
+
+        ApiErrorResponse response = new ApiErrorResponse(
+            LocalDateTime.now(),
+            ex.getMessage(),
+            HttpStatus.CONFLICT.value(),
+            HttpStatus.CONFLICT.getReasonPhrase()
+        );
+
+        return new ResponseEntity<>(response,HttpStatus.CONFLICT);
+    }
+
 }

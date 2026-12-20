@@ -3,11 +3,14 @@ import lombok.Data;
 import java.time.LocalDateTime;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
+
 import com.subscribely.category.entity.Category;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder 
 public class CategoryResponse{
 
     private Long id;

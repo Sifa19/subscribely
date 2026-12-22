@@ -33,3 +33,11 @@ User and Order Relationship:
     Order → User: Many-to-One.
     Order → OrderItem: One-to-Many.
     OrderItem → Order: Many-to-One.
+
+Subscribe
+- Subscribe: user places order, the order has recurring devilerings of items
+- Subscription owns frequency.
+- Subscription owns status.
+- Subscription owns next run date.
+
+SubscriptionItem:  owns product and quantity.

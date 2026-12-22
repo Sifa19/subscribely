@@ -1,6 +1,7 @@
 package com.subscribely.order.entity;
 
 import com.subscribely.order.dto.OrderRequest;
+import com.subscribely.subscribe.entity.Subscription;
 import com.subscribely.user.entity.Address;
 import com.subscribely.user.entity.User;
 import jakarta.persistence.Column;
@@ -60,15 +61,23 @@ public class Order {
 
     private LocalDateTime scheduledDeliveryDate;
 
-    @OneToMany(mappedBy ="order", 
+    @OneToMany(
+        mappedBy ="order", 
         cascade = CascadeType.ALL,
         orphanRemoval = true,
-        fetch = FetchType.LAZY)
+        fetch = FetchType.LAZY
+    )
     private List<OrderItem> items = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subscription_id")
+    private Subscription subscription;
 
     @PrePersist
     public void prePersist(){
-        this.orderDate = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now();
+        this.orderDate = now;
+        this.updatedAt = now;
     }
 
     @PreUpdate 

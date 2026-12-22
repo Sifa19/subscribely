@@ -2,6 +2,8 @@ package com.subscribely.user.entity;
 
 import com.subscribely.order.entity.Order;
 import com.subscribely.order.entity.OrderStatus;
+import com.subscribely.subscribe.entity.Subscription;
+import com.subscribely.subscribe.entity.SubscriptionStatus;
 import com.subscribely.user.dto.UserRequest;
 
 import jakarta.persistence.CascadeType;
@@ -55,10 +57,19 @@ public class User{
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "user",
-     cascade = {CascadeType.PERSIST, CascadeType.MERGE},
-     fetch = FetchType.LAZY)
+    @OneToMany(
+        mappedBy = "user",
+        cascade = {CascadeType.PERSIST, CascadeType.MERGE},
+        fetch = FetchType.LAZY
+    )
     private List<Order> orders = new ArrayList<>();
+
+    @OneToMany(
+        mappedBy = "user",
+        cascade ={CascadeType.PERSIST, CascadeType.MERGE},
+        fetch = FetchType.LAZY
+    )
+    private List<Subscription> subscriptions = new ArrayList<>();
     
     public void addOrder(Order order){
         orders.add(order);
@@ -68,6 +79,17 @@ public class User{
     public void removeOrder(Order order){
         orders.remove(order);
         order.setOrderStatus(OrderStatus.CANCELLED);
+    }
+
+    public void addSubscription(Subscription subscription){
+        subscriptions.add(subscription);
+        subscription.setUser(this);
+    }
+
+    public void cancelSubscription(Subscription subscription) {
+        if (subscriptions.contains(subscription)) {
+            subscription.setStatus(SubscriptionStatus.CANCELLED);
+        }
     }
 
     public User(UserRequest userRequest){

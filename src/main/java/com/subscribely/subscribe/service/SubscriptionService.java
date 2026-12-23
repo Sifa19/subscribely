@@ -108,7 +108,9 @@ public class SubscriptionService {
 
             SubscriptionItem item = new SubscriptionItem(subscriptionItemRequest);
             item.setProduct(product);
+
             itemResponses.add(new SubscriptionItemResponse(
+                item.getId(),
                 productId,
                 product.getProductName(),
                 item.getQuantity()
@@ -132,4 +134,28 @@ public class SubscriptionService {
 
     }
 
+    public SubscriptionResponse getSubscriptionById(Long subscriptionId){
+
+         Subscription subscription = subscriptionRepository.findById(subscriptionId)
+        .orElseThrow(() -> new EntityNotFoundException(
+            "Subscription not found with id: " + subscriptionId
+        ));
+
+        List<SubscriptionItemResponse> itemResponses  = new ArrayList<>();
+
+        for(SubscriptionItem item : subscription.getItems()){
+            SubscriptionItemResponse itemResponse = new SubscriptionItemResponse();
+
+            Product product = item.getProduct();
+
+            itemResponse.setId(item.getId());
+            itemResponse.setQuantity(item.getQuantity());
+            itemResponse.setProductId(product.getId());
+            itemResponse.setProductName(product.getProductName());
+
+            itemResponses.add(itemResponse);
+        }
+        
+        return new SubscriptionResponse(subscription,itemResponses,"Subscription Fetched Sucessfully!");
+    }
 }

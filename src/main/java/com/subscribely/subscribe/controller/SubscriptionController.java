@@ -2,6 +2,7 @@ package com.subscribely.subscribe.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,7 +14,6 @@ import com.subscribely.subscribe.dto.SubscriptionResponse;
 import com.subscribely.subscribe.service.SubscriptionService;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 
 @RequestMapping("/api/v1/users/{userId}/subscriptions")
 @RestController
@@ -34,5 +34,14 @@ public class SubscriptionController {
         return ResponseEntity
             .status(HttpStatus.CREATED)
             .body(response);
+    }
+
+    @GetMapping("/{subscriptionId}")
+    public ResponseEntity<SubscriptionResponse> getSubscriptionById(
+            @PathVariable Long subscriptionId) {
+
+        return ResponseEntity.ok(
+            subscriptionService.getSubscriptionById(subscriptionId)
+        );
     }
 }

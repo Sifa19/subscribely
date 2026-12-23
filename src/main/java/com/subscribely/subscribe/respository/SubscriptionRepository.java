@@ -1,10 +1,11 @@
 
 package com.subscribely.subscribe.respository;
 
-import java.util.concurrent.Flow.Subscription;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import com.subscribely.subscribe.entity.Subscription;
 
 /**
  * SubscribeRepository

@@ -17,7 +17,6 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class SubscriptionRequest {
-    
     @NotNull(message = "Frequency unit is required")
     private FrequencyUnit frequencyUnit;
 

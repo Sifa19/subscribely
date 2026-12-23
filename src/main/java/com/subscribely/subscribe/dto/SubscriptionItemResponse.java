@@ -1,5 +1,7 @@
 package com.subscribely.subscribe.dto;
 
+import com.subscribely.subscribe.entity.SubscriptionItem;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -11,7 +13,6 @@ import lombok.Setter;
 @Builder
 public class SubscriptionItemResponse {
 
-    private Long id;
     private Long productId;
     private String productName;
     private Integer quantity;

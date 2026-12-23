@@ -21,6 +21,7 @@ import com.subscribely.subscribe.dto.SubscriptionResponse;
 import com.subscribely.subscribe.entity.FrequencyUnit;
 import com.subscribely.subscribe.entity.Subscription;
 import com.subscribely.subscribe.entity.SubscriptionItem;
+import com.subscribely.subscribe.entity.SubscriptionStatus;
 import com.subscribely.subscribe.respository.SubscriptionRepository;
 import com.subscribely.user.entity.User;
 import com.subscribely.user.repository.UserRepository;
@@ -135,6 +136,7 @@ public class SubscriptionService {
 
     }
 
+    @Transactional(readOnly = true)
     public SubscriptionResponse getSubscriptionById(Long subscriptionId){
 
          Subscription subscription = subscriptionRepository.findById(subscriptionId)
@@ -185,4 +187,22 @@ public class SubscriptionService {
             .toList();
     }
 
+    @Transactional
+    public void updateSubscriptionStatus(Long subscriptionId,SubscriptionStatus status){
+        
+        if (status == null) {
+            throw new IllegalArgumentException("Subscription status cannot be null");
+        }
+
+        Subscription subscription = subscriptionRepository.findById(subscriptionId)
+            .orElseThrow(() -> new EntityNotFoundException(
+                "Subscription not found with id: " + subscriptionId
+            ));
+
+        if(subscription.getStatus() == SubscriptionStatus.CANCELLED){
+            throw new IllegalStateException("Cannot update a cancelled subscription");
+        }
+        
+        subscription.setStatus(status);
+    }
 }

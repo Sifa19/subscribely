@@ -19,5 +19,12 @@ public class SubscriptionItemResponse {
     private Long productId;
     private String productName;
     private Integer quantity;
-    
+
+    public SubscriptionItemResponse(SubscriptionItem item){
+        this.id = item.getId();
+        this.productId = item.getProduct().getId();
+        this.productName = item.getProduct().getProductName();
+        this.quantity = item.getQuantity();
+    }
+
 }

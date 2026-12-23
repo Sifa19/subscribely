@@ -39,5 +39,14 @@ public class SubscriptionResponse {
        this.items = items;
        this.message = message;
     }
+
+    public SubscriptionResponse(Subscription subscription){
+       this.id = subscription.getId();
+       this.frequencyInterval = subscription.getFrequencyInterval();
+       this.frequencyUnit = subscription.getFrequencyUnit();
+       this.status = subscription.getStatus();
+       this.startDate = subscription.getStartDate();
+       this.nextRunDate = subscription.getNextRunDate();
+    }
     
 }

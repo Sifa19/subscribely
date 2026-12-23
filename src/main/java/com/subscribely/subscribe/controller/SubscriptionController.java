@@ -15,6 +15,8 @@ import com.subscribely.subscribe.service.SubscriptionService;
 
 import jakarta.validation.Valid;
 
+import java.util.List;
+
 @RequestMapping("/api/v1/users/{userId}/subscriptions")
 @RestController
 public class SubscriptionController {
@@ -43,5 +45,11 @@ public class SubscriptionController {
         return ResponseEntity.ok(
             subscriptionService.getSubscriptionById(subscriptionId)
         );
+    }
+
+    @GetMapping("")
+    public ResponseEntity<List<SubscriptionResponse>> getSubscriptions(@PathVariable Long userId){
+        List<SubscriptionResponse> subscriptions = subscriptionService.getSubscriptions(userId);
+        return ResponseEntity.ok(subscriptions);
     }
 }

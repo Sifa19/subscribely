@@ -2,6 +2,7 @@ package com.subscribely.subscribe.service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -158,4 +159,30 @@ public class SubscriptionService {
         
         return new SubscriptionResponse(subscription,itemResponses,"Subscription Fetched Sucessfully!");
     }
+
+    @Transactional(readOnly = true)
+    public List<SubscriptionResponse> getSubscriptions(Long userId){
+
+        List<Subscription> subscriptions = subscriptionRepository.findByUserIdWithItemsAndProducts(userId);
+        if(subscriptions.isEmpty()){
+            return Collections.emptyList();
+        }
+
+        return subscriptions
+            .stream()
+            .map(subscription ->{
+                SubscriptionResponse response = new SubscriptionResponse(subscription);
+                List<SubscriptionItemResponse> itemResponses = 
+                    subscription
+                    .getItems()
+                    .stream()
+                    .map(SubscriptionItemResponse::new)
+                    .toList();
+
+                response.setItems(itemResponses);
+                return response;
+            })
+            .toList();
+    }
+
 }
